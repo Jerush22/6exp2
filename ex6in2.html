@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GST Calculator</title>
+    <style>
+        /* CSS Styling from style.css */
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+        }
+        .calculator-container {
+            background-color: #e0f2f7; /* Light blue background */
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 350px;
+        }
+        h1 {
+            color: #007bff;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .input-group input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .results {
+            margin-top: 20px;
+        }
+        .results p {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+        .results span {
+            font-weight: bold;
+            color: #333;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>GST Calculator</h1>
+        <div class="input-group">
+            <label for="amount">Amount:</label>
+            <input type="number" id="amount" value="20000">
+        </div>
+        <div class="input-group">
+            <label for="gst-percent">GST (%):</label>
+            <input type="number" id="gst-percent" value="3">
+        </div>
+        <div class="results">
+            <p>Actual Amount: <span id="actual-amount">20000.00</span></p>
+            <p>GST: <span id="gst-amount">600.00</span></p>
+            <p>Total: <span id="total-amount">20600.00</span></p>
+        </div>
+        <button id="reset-button">Reset</button>
+    </div>
+
+    <script>
+        /* JavaScript Logic from script.js */
+        document.addEventListener('DOMContentLoaded', () => {
+            const amountInput = document.getElementById('amount');
+            const gstPercentInput = document.getElementById('gst-percent');
+            const actualAmountSpan = document.getElementById('actual-amount');
+            const gstAmountSpan = document.getElementById('gst-amount');
+            const totalAmountSpan = document.getElementById('total-amount');
+            const resetButton = document.getElementById('reset-button');
+
+            function calculateGST() {
+                let amount = parseFloat(amountInput.value);
+                let gstPercent = parseFloat(gstPercentInput.value);
+
+                if (isNaN(amount) || isNaN(gstPercent)) {
+                    actualAmountSpan.textContent = '0.00';
+                    gstAmountSpan.textContent = '0.00';
+                    totalAmountSpan.textContent = '0.00';
+                    return;
+                }
+
+                let gstAmount = (amount * gstPercent) / 100;
+                let totalAmount = amount + gstAmount;
+
+                actualAmountSpan.textContent = amount.toFixed(2);
+                gstAmountSpan.textContent = gstAmount.toFixed(2);
+                totalAmountSpan.textContent = totalAmount.toFixed(2);
+            }
+
+            function resetCalculator() {
+                amountInput.value = '20000'; // Default value from image
+                gstPercentInput.value = '3'; // Default value from image
+                calculateGST();
+            }
+
+            // Event listeners for input changes
+            amountInput.addEventListener('input', calculateGST);
+            gstPercentInput.addEventListener('input', calculateGST);
+            resetButton.addEventListener('click', resetCalculator);
+
+            // Initial calculation when the page loads
+            calculateGST();
+        });
+    </script>
+</body>
+</html>
